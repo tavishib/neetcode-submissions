@@ -1,0 +1,30 @@
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        tmap = {}
+        tLen = len(t)
+        #populating the hashmap with characters from t
+        for c in t:
+            if c in tmap:
+                tmap[c] = tmap[c] + 1
+            else:
+                tmap[c] = 1
+        #init values for left pointer and counter
+        l = counter = 0
+        ans = [0, float('inf')]
+        #for loop to slide through the string s
+        for r in range(len(s)):
+            if s[r] in tmap:
+                tmap[s[r]] = tmap[s[r]] - 1
+                if tmap[s[r]] + 1 > 0:
+                    counter = counter + 1
+            while counter == tLen:
+                if (r-l+1) < (ans[1]-ans[0]):
+                    ans = [l, r+1]
+                if s[l] in tmap:
+                    tmap[s[l]] = tmap[s[l]] + 1
+                    if tmap[s[l]] > 0:
+                        counter = counter - 1
+                l = l + 1
+        if ans[1] <= len(s):
+            return s[ans[0]:ans[1]]
+        return ""
